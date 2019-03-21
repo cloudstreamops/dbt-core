@@ -1,6 +1,7 @@
 {{
     config(
-        materialized='view'
+        materialized='view',
+        database=var('alternate_db')
     )
 }}
 
