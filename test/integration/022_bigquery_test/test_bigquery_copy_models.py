@@ -29,22 +29,12 @@ class TestBigqueryDatePartitioning(DBTIntegrationTest):
                     materialized: table
                 copy_as_incremental:
                     materialized: incremental
-                copy_bad_materialization:
-                    materialized: view
         '''))
 
     @use_profile('bigquery')
     def test__bigquery_copy_table(self):
-        results = self.run_dbt(expect_pass=False)
-        self.assertEqual(len(results), 4)
-
-        test_results = self.run_dbt(['test'])
-        print('test_results is', test_results)
-
-        self.assertTrue(len(test_results) > 0)
-        for result in test_results:
-            if result.name == 'copy_bad_materialization':
-                self.assertTrue(result.error)
-            else:
-                self.assertTrue(result.success)
+        results = self.run_dbt()
+        self.assertEqual(len(results), 3)
+        for result in results:
+            self.assertTrue(result.success)
 
