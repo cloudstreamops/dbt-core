@@ -20,6 +20,7 @@ dbt-adapter-proc-macros = { workspace = true }
 dbt-common = { workspace = true }
 dbt-frontend-common = { workspace = true }
 dbt-serde_yaml = { workspace = true }
+dbt-telemetry = { workspace = true }
 hex = { workspace = true }
 humantime = { workspace = true }
 md5 = { workspace = true }
@@ -31,6 +32,7 @@ schemars = { workspace = true }
 serde = { workspace = true }
 serde_derive = { workspace = true }
 serde_json = { workspace = true }
+serde_repr = { workspace = true }
 serde_with = { workspace = true }
 sha2 = { workspace = true }
 strum = { workspace = true, features = ["derive"] }
