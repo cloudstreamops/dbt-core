@@ -1,4 +1,5 @@
 use super::{ProjectEnv, Task, TestEnv, TestResult};
+use crate::task::{ArtifactComparisonTask, TestError};
 use async_trait::async_trait;
 use dbt_common::constants::DBT_MANIFEST_JSON;
 use dbt_schemas::schemas::manifest::DbtManifest;
@@ -58,6 +59,50 @@ impl Task for Arc<CaptureDbtManifest> {
         task_index: usize,
     ) -> TestResult<()> {
         self.as_ref().run(project_env, test_env, task_index).await
+    }
+
+    fn is_counted(&self) -> bool {
+        false
+    }
+}
+
+pub struct CompareDbtManifest {
+    captured_manifest: Arc<CaptureDbtManifest>,
+    pub ignored_field_paths: Vec<String>,
+}
+
+impl CompareDbtManifest {
+    pub fn new(
+        captured_manifest: Arc<CaptureDbtManifest>,
+        ignored_field_paths: Vec<String>,
+    ) -> Self {
+        Self {
+            captured_manifest,
+            ignored_field_paths,
+        }
+    }
+}
+
+#[async_trait]
+impl Task for CompareDbtManifest {
+    async fn run(
+        &self,
+        project_env: &ProjectEnv,
+        test_env: &TestEnv,
+        task_index: usize,
+    ) -> TestResult<()> {
+        let manifest = self
+            .captured_manifest
+            .get_manifest()
+            .ok_or_else(|| TestError::new("missing captured manifest"))?;
+        ArtifactComparisonTask::new(
+            "target/manifest.json",
+            manifest,
+            self.ignored_field_paths.clone(),
+            true,
+        )
+        .run(project_env, test_env, task_index)
+        .await
     }
 
     fn is_counted(&self) -> bool {
