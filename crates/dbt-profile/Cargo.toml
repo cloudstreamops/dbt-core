@@ -15,6 +15,7 @@ workspace = true
 [dependencies]
 dbt-fusion-workspace-hack = { version = "0.1" }
 dbt-jinja-filters = { workspace = true }
+dbt-jinja-vars = { workspace = true }
 dbt-yaml = { workspace = true }
 dirs = { workspace = true }
 minijinja = { workspace = true }
